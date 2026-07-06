@@ -1,0 +1,40 @@
+name: Create Comment
+description: Post or update a comment on a GitHub issue or pull request.
+author: derekbelrose
+
+inputs:
+  github-token:
+    description: Token used to call the GitHub API.
+    required: false
+    default: ${{ github.token }}
+  repository:
+    description: Repository in owner/name format.
+    required: false
+    default: ${{ github.repository }}
+  issue-number:
+    description: Issue or pull request number to comment on. Defaults to the current issue or pull request event number.
+    required: false
+  body:
+    description: Comment body. Required unless body-file is provided.
+    required: false
+  body-file:
+    description: Path to a file containing the comment body.
+    required: false
+  marker:
+    description: Stable text used to find and update an existing comment instead of creating a duplicate.
+    required: false
+  comment-author:
+    description: Optional login that must match the existing comment author when marker is used.
+    required: false
+
+outputs:
+  comment-id:
+    description: ID of the created or updated comment.
+  comment-url:
+    description: Browser URL for the created or updated comment.
+  operation:
+    description: Whether the comment was created or updated.
+
+runs:
+  using: node20
+  main: dist/index.js
